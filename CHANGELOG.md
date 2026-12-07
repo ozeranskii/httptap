@@ -2,6 +2,22 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.9.0] - 2026-12-07
+
+### Miscellaneous Tasks
+
+- **docker:** Build both image architectures on Ubuntu 26.04 ([031e907](https://github.com/ozeranskii/httptap/commit/031e907ddbbc3ad1551fc0bde871a79dbbe0acef))
+- **dependabot:** Group minor and patch updates per ecosystem and group security updates ([c4cc268](https://github.com/ozeranskii/httptap/commit/c4cc268cc0a0fb11b89e84de5aa3b6b9ad46c565))
+
+### Refactor
+
+- [**breaking**] **http_client:** Remove the deprecated force_new_connection parameter ([bae23ed](https://github.com/ozeranskii/httptap/commit/bae23ed4cab57f6d02e71d41ee2d6368ff964659))
+
+### Testing
+
+- **http_client:** Replace pytest-httpx with an in-repo httpx_mock fixture and move to httpx 0.29 ([25409e3](https://github.com/ozeranskii/httptap/commit/25409e37131d5b91ab4f748c006e02d55873880c))
+
+
 ## [0.8.2] - 2026-10-13
 
 
