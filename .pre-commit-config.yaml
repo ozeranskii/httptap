@@ -35,8 +35,8 @@ repos:
       - id: name-tests-test
         args:
           - --pytest-test-first
-        # Support modules of the end-to-end harness, not test modules.
-        exclude: ^tests/e2e/(certs|harness|servers)\.py$
+        # Test support modules, not test modules.
+        exclude: ^tests/(e2e/(certs|harness|servers)|httpx_mock)\.py$
   - repo: https://github.com/google/yamlfmt
     rev: 21ca5323a9c87ee37a434e0ca908efc0a89daa07 # frozen: v0.21.0
     hooks:

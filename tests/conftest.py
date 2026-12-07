@@ -1,5 +1,10 @@
+from collections.abc import Iterator
+
+import httpx
 import pytest
 from faker import Faker
+
+from tests.httpx_mock import HTTPXMock
 
 
 @pytest.fixture(autouse=True)
@@ -22,3 +27,15 @@ def clear_proxy_env_vars(monkeypatch: pytest.MonkeyPatch) -> None:
 @pytest.fixture
 def faker() -> Faker:
     return Faker()
+
+
+@pytest.fixture
+def httpx_mock(monkeypatch: pytest.MonkeyPatch) -> Iterator[HTTPXMock]:
+    mock = HTTPXMock()
+    monkeypatch.setattr(
+        httpx.HTTPTransport,
+        "handle_request",
+        lambda _transport, request: mock.handle_request(request),
+    )
+    yield mock
+    mock.assert_all_used()

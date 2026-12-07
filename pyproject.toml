@@ -109,7 +109,6 @@ test = [
     "pytest>=9.0.2",
     "pytest-cov>=7.0.0",
     "pytest-mock>=3.15.1",
-    "pytest-httpx>=0.36.0",
     "faker>=40.37.0",
     "pytest-codspeed>=5.0.4",
     "hypothesis>=6.165.10",
