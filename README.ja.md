@@ -833,7 +833,7 @@ uv run ruff check
 uv run ruff format .
 ```
 
-テストスイートは外向きのネットワークアクセスを必要としません。HTTP 呼び出しは `pytest-httpx` でモックされ、
+テストスイートは外向きのネットワークアクセスを必要としません。HTTP 呼び出しは `tests/conftest.py` の `httpx_mock` フィクスチャでモックされ、
 TLS とプロキシのテストはローカルサーバーを使用します。
 
 `tests/e2e` のエンドツーエンドテストは `httptap` CLI をサブプロセスとして起動し、ローカルの HTTP、TLS、プロキシ、OTLP

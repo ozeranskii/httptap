@@ -49,9 +49,10 @@ from httptap.tls_inspector import TLSInspectionError
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    import pytest_httpx
     import pytest_mock
     from faker import Faker
+
+    from tests.httpx_mock import HTTPXMock
 
 
 class FakeDNSResolver:
@@ -135,7 +136,7 @@ def patch_transport(
     [200, 201],
 )
 def test_make_request_uses_custom_headers(
-    httpx_mock: pytest_httpx.HTTPXMock,
+    httpx_mock: HTTPXMock,
     faker: Faker,
     status_code: int,
 ) -> None:
@@ -229,7 +230,7 @@ def test_make_request_starts_timing_after_client_setup(
 
 
 def test_make_request_preserves_user_host_header(
-    httpx_mock: pytest_httpx.HTTPXMock,
+    httpx_mock: HTTPXMock,
 ) -> None:
     """A user-provided Host header is sent unchanged."""
 
@@ -251,7 +252,7 @@ def test_make_request_preserves_user_host_header(
 
 
 def test_make_request_includes_non_default_port_in_host_header(
-    httpx_mock: pytest_httpx.HTTPXMock,
+    httpx_mock: HTTPXMock,
 ) -> None:
     """The default Host header includes a non-default IPv4 port."""
 
@@ -272,7 +273,7 @@ def test_make_request_includes_non_default_port_in_host_header(
 
 
 def test_make_request_preserves_path_params_and_url_userinfo(
-    httpx_mock: pytest_httpx.HTTPXMock,
+    httpx_mock: HTTPXMock,
 ) -> None:
     """URL userinfo becomes Basic auth without changing the request path."""
     url = "http://user:pw@example.test/a;jsessionid=1?q=1"
@@ -297,7 +298,7 @@ def test_make_request_preserves_path_params_and_url_userinfo(
 
 
 def test_make_request_preserves_explicit_authorization_over_url_userinfo(
-    httpx_mock: pytest_httpx.HTTPXMock,
+    httpx_mock: HTTPXMock,
 ) -> None:
     """An explicit Authorization header overrides credentials from the URL."""
     url = "http://user:pw@example.test/"
@@ -624,7 +625,7 @@ class TestResolveAddresses:
     ids=["idn", "idn-a-label-resolve", "a-label-url-u-label-resolve", "ascii", "ipv6"],
 )
 def test_make_request_sends_wire_form_of_host(
-    httpx_mock: pytest_httpx.HTTPXMock,
+    httpx_mock: HTTPXMock,
     url: str,
     pinned: tuple[str, int],
     expected: tuple[str, str],
@@ -668,7 +669,7 @@ def test_make_request_resolves_the_idna2008_a_label() -> None:
 class TestErrorsCarryNetworkInfo:
     """Network failures keep the partial network data gathered before the error."""
 
-    def test_connect_error_keeps_ip_and_proxy(self, httpx_mock: pytest_httpx.HTTPXMock) -> None:
+    def test_connect_error_keeps_ip_and_proxy(self, httpx_mock: HTTPXMock) -> None:
         httpx_mock.add_exception(httpx.ConnectError("Connection refused"))
 
         with pytest.raises(HTTPClientError) as exc_info:
@@ -684,7 +685,7 @@ class TestErrorsCarryNetworkInfo:
         assert network.ip == "203.0.113.10"
         assert network.proxy_url == "socks5://proxy.test:1080"
 
-    def test_timeout_keeps_network_info(self, httpx_mock: pytest_httpx.HTTPXMock) -> None:
+    def test_timeout_keeps_network_info(self, httpx_mock: HTTPXMock) -> None:
         httpx_mock.add_exception(httpx.ReadTimeout("read timed out"))
 
         with pytest.raises(HTTPClientError, match="Request timeout") as exc_info:
@@ -1810,7 +1811,7 @@ class TestMakeRequest:
 
     def test_make_request_http_success(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
     ) -> None:
         """Test successful HTTP request."""
         url = "http://example.test/page"
@@ -1843,7 +1844,7 @@ class TestMakeRequest:
 
     def test_make_request_https_with_tls_inspection(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
     ) -> None:
         """Test HTTPS request with TLS inspection."""
         url = "https://secure.test/api"
@@ -1955,7 +1956,7 @@ class TestMakeRequest:
 
     def test_make_request_handles_timeout(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
     ) -> None:
         """Test error handling for request timeout."""
         dns_resolver = FakeDNSResolver()
@@ -1976,7 +1977,7 @@ class TestMakeRequest:
 
     def test_make_request_handles_connection_error(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
     ) -> None:
         """Test error handling for connection errors."""
         dns_resolver = FakeDNSResolver()
@@ -1997,7 +1998,7 @@ class TestMakeRequest:
 
     def test_make_request_preserves_certificate_on_verification_failure(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """Certificate diagnostics survive a failed verified HTTPS request."""
@@ -2035,7 +2036,7 @@ class TestMakeRequest:
 
     def test_make_request_skips_certificate_probe_when_budget_is_spent(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """The verification error is still reported when no time is left for diagnostics."""
@@ -2083,7 +2084,7 @@ class TestMakeRequest:
 
     def test_make_request_falls_back_to_next_resolved_address(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """A connection failure on one address retries the next DNS result."""
@@ -2108,7 +2109,7 @@ class TestMakeRequest:
 
     def test_make_request_falls_back_after_connect_timeout(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """A connection timeout on one address retries the next DNS result."""
@@ -2133,7 +2134,7 @@ class TestMakeRequest:
 
     def test_make_request_raises_when_every_address_times_out(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """The last connection timeout is reported once no address is left."""
@@ -2155,7 +2156,7 @@ class TestMakeRequest:
 
     def test_make_request_keeps_response_when_tls_probe_runs_out_of_budget(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         monkeypatch: pytest.MonkeyPatch,
     ) -> None:
         """An optional probe that hits the deadline does not fail a completed response."""
@@ -2183,7 +2184,7 @@ class TestMakeRequest:
 
     def test_make_request_skips_tls_probe_without_budget(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         readings = iter([0.0, 0.0, 0.0, 0.0, 0.0])
@@ -2204,7 +2205,7 @@ class TestMakeRequest:
 
     def test_builtin_tls_probe_dials_the_address_the_request_used(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         inspect = mocker.patch.object(SocketTLSInspector, "inspect", return_value=NetworkInfo(tls_version="TLSv1.3"))
@@ -2223,7 +2224,7 @@ class TestMakeRequest:
 
     def test_make_request_stops_falling_back_when_deadline_is_spent(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """No further address is tried once the overall timeout is used up."""
@@ -2247,7 +2248,7 @@ class TestMakeRequest:
 
     def test_make_request_uses_resolve_all_from_custom_resolver(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
     ) -> None:
         """Any resolver exposing resolve_all gets the fallback, not only SystemDNSResolver."""
 
@@ -2273,7 +2274,7 @@ class TestMakeRequest:
 
     def test_make_request_does_not_fallback_after_tls_error(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """A TLS verification error must not be hidden by a second address."""
@@ -2298,7 +2299,7 @@ class TestMakeRequest:
 
     def test_make_request_reserves_timeout_for_fallback(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """Each address receives a share of the remaining connect timeout."""
@@ -2336,7 +2337,7 @@ class TestMakeRequest:
 
     def test_make_request_handles_tls_inspection_error(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
     ) -> None:
         """Test that TLS inspection errors don't fail the request."""
 
@@ -2367,7 +2368,7 @@ class TestMakeRequest:
 
     def test_make_request_uses_default_implementations(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """Test that make_request uses default implementations when not provided."""
@@ -2395,7 +2396,7 @@ class TestMakeRequest:
 
     def test_make_request_force_new_connection_is_deprecated(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
         mocker: pytest_mock.MockerFixture,
     ) -> None:
         """Test that force_new_connection is deprecated, ignored, and drops limits."""
@@ -2603,7 +2604,7 @@ class TestMakeRequest:
 
     def test_make_request_handles_unexpected_exception(
         self,
-        httpx_mock: pytest_httpx.HTTPXMock,
+        httpx_mock: HTTPXMock,
     ) -> None:
         """Test handling of unexpected exceptions."""
         dns_resolver = FakeDNSResolver()
