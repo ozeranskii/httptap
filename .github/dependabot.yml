@@ -32,6 +32,8 @@ updates:
       interval: "weekly"
       day: "monday"
       time: "08:00"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     labels:
       - "dependencies"
@@ -63,39 +65,23 @@ updates:
       prefix: "chore"
       include: "scope"
     groups:
-      dev-tools:
-        patterns:
-          - "ruff"
-          - "mypy"
-        update-types:
-          - "minor"
-          - "patch"
-      test-dependencies:
-        patterns:
-          - "pytest*"
-          - "faker"
-          - "hypothesis"
-        update-types:
-          - "minor"
-          - "patch"
-      docs:
-        patterns:
-          - "mkdocs*"
-          - "pymdown-extensions"
-        update-types:
-          - "minor"
-          - "patch"
-      http-client:
-        patterns:
-          - "httpx*"
-        update-types:
-          - "minor"
-          - "patch"
       # opentelemetry-sdk pins opentelemetry-api to the same version, so these
-      # must move together.
+      # must move together, majors included.
       opentelemetry:
         patterns:
           - "opentelemetry*"
+      python:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
+      # Security updates ignore version-update groups and would otherwise open
+      # one pull request per vulnerable package.
+      security:
+        applies-to: security-updates
+        patterns:
+          - "*"
 
   - package-ecosystem: "pre-commit"
     directory: "/"
@@ -114,6 +100,13 @@ updates:
       prefix: "chore"
       include: "scope"
     rebase-strategy: "auto"
+    groups:
+      hooks:
+        patterns:
+          - "*"
+        update-types:
+          - "minor"
+          - "patch"
     ignore:
       # Skip the repo's library crate tags, e.g. varcon-core-v5.0.7.
       - dependency-name: "https://github.com/crate-ci/typos"
