@@ -258,8 +258,7 @@ analyzer.analyze_url("https://httpbin.io/get", headers={"X-Debug": "1"})
 print(executor.last_options.headers)  # {'X-Debug': '1'}
 ```
 
-`force_new_connection` is deprecated and ignored, so it is not forwarded. To
-wrap the default behavior instead of re-implementing it, delegate to
+To wrap the default behavior instead of re-implementing it, delegate to
 `HTTPClientRequestExecutor().execute(options)`. Raise
 `httptap.http_client.HTTPClientError` for transport failures so the analyzer
 records them as network errors (exit code `75`) with partial data; any other

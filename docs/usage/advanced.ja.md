@@ -236,7 +236,7 @@ analyzer.analyze_url("https://httpbin.io/get", headers={"X-Debug": "1"})
 print(executor.last_options.headers)  # {'X-Debug': '1'}
 ```
 
-`force_new_connection` は非推奨で無視されるため、転送していません。デフォルトの挙動を再実装する代わりにラップしたい場合は、`HTTPClientRequestExecutor().execute(options)` に委譲してください。トランスポートの障害には `httptap.http_client.HTTPClientError` を送出してください。そうすることで、アナライザーはそれを部分的なデータ付きのネットワークエラー（終了コード `75`）として記録します。それ以外の例外は内部エラー（終了コード `70`）として報告されます。
+デフォルトの挙動を再実装する代わりにラップしたい場合は、`HTTPClientRequestExecutor().execute(options)` に委譲してください。トランスポートの障害には `httptap.http_client.HTTPClientError` を送出してください。そうすることで、アナライザーはそれを部分的なデータ付きのネットワークエラー（終了コード `75`）として記録します。それ以外の例外は内部エラー（終了コード `70`）として報告されます。
 
 ## カスタムな可視化
 

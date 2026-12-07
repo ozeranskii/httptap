@@ -313,6 +313,15 @@ uv run mkdocs serve
 
 以下で表示する: http://127.0.0.1:8000
 
+CI は `uv run mkdocs build --strict` でサイトをビルドします。ソーシャルカードには Cairo ライブラリが必要です。
+Apple Silicon の Mac では Homebrew が `/opt/homebrew/lib` にインストールしますが、このディレクトリは動的ローダーの
+既定の検索パスに含まれず、`uv run` は `DYLD_*` 変数を引き継がないため、仮想環境の MkDocs を直接実行してください。
+
+```bash
+brew install cairo
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib .venv/bin/mkdocs build --strict
+```
+
 ### ドキュメントの標準
 
 - 明確で簡潔な言葉を使用する

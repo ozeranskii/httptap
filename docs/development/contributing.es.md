@@ -315,6 +315,16 @@ uv run mkdocs serve
 
 Visualízala en: http://127.0.0.1:8000
 
+CI construye el sitio con `uv run mkdocs build --strict`. Las tarjetas sociales necesitan la biblioteca Cairo. En los Mac
+con Apple Silicon, Homebrew la instala en `/opt/homebrew/lib`, que no está en la ruta de búsqueda predeterminada del
+cargador dinámico, y `uv run` descarta las variables `DYLD_*`, así que ejecuta MkDocs directamente desde el entorno
+virtual:
+
+```bash
+brew install cairo
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib .venv/bin/mkdocs build --strict
+```
+
 ### Estándares de documentación
 
 - Usa un lenguaje claro y conciso

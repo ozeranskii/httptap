@@ -253,8 +253,7 @@ analyzer.analyze_url("https://httpbin.io/get", headers={"X-Debug": "1"})
 print(executor.last_options.headers)  # {'X-Debug': '1'}
 ```
 
-`force_new_connection` está obsoleto y se ignora, por lo que no se reenvía. Para
-envolver el comportamiento predeterminado en lugar de reimplementarlo, delega en
+Para envolver el comportamiento predeterminado en lugar de reimplementarlo, delega en
 `HTTPClientRequestExecutor().execute(options)`. Lanza
 `httptap.http_client.HTTPClientError` ante fallos de transporte para que el analizador
 los registre como errores de red (código de salida `75`) con datos parciales; cualquier otra

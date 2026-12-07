@@ -49,10 +49,6 @@ class RequestOptions:
             proxy is in use. If None, the executor uses its default inspector.
         timing_collector: Timing collector instance used to measure request
             phases. If None, a fresh ``PerfCounterTimingCollector`` is used.
-        force_new_connection: Deprecated and ignored. A new connection is
-            always used because each request gets a fresh client. Accepted only
-            for backward compatibility; passing a value emits a
-            ``DeprecationWarning``.
         headers: Optional mapping of request headers to send.
         proxy: Optional proxy URL (http/https/socks5/socks5h) applied to the
             request.
@@ -70,7 +66,6 @@ class RequestOptions:
     dns_resolver: DNSResolver | None = None
     tls_inspector: TLSInspector | None = None
     timing_collector: TimingCollector | None = None
-    force_new_connection: bool | None = None
     headers: Mapping[str, str] | None = None
     proxy: ProxyTypes | None = None
     noproxy: bool = False
@@ -161,7 +156,6 @@ class HTTPClientRequestExecutor:
             dns_resolver=options.dns_resolver,
             tls_inspector=options.tls_inspector,
             timing_collector=options.timing_collector,
-            force_new_connection=options.force_new_connection,
             headers=options.headers,
         )
         return RequestOutcome(timing=timing, network=network, response=response)

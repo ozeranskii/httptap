@@ -2394,30 +2394,6 @@ class TestMakeRequest:
         # Should have used default implementations successfully
         mock_resolve.assert_called_once()
 
-    def test_make_request_force_new_connection_is_deprecated(
-        self,
-        httpx_mock: HTTPXMock,
-        mocker: pytest_mock.MockerFixture,
-    ) -> None:
-        """Test that force_new_connection is deprecated, ignored, and drops limits."""
-        url = "https://example.test"
-        dns_resolver = FakeDNSResolver()
-        ip, _family, _dns_ms = dns_resolver.resolve("example.test", 443, 5.0)
-        httpx_mock.add_response(method="GET", url=f"https://{ip}", status_code=200)
-
-        limits_spy = mocker.spy(httpx, "Limits")
-
-        with pytest.warns(DeprecationWarning, match="force_new_connection is deprecated"):
-            make_request(
-                url,
-                timeout=5.0,
-                dns_resolver=dns_resolver,
-                timing_collector=FakeTimingCollector(TimingMetrics(total_ms=100.0)),
-                force_new_connection=True,
-            )
-
-        limits_spy.assert_not_called()
-
     def test_make_request_disable_ssl_verification(
         self,
         mocker: pytest_mock.MockerFixture,
