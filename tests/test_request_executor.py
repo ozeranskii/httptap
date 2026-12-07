@@ -37,7 +37,6 @@ def test_http_client_executor_delegates_to_make_request(monkeypatch: pytest.Monk
         dns_resolver=None,
         tls_inspector=None,
         timing_collector=None,
-        force_new_connection=False,
         headers={"X-Test": "1"},
     )
 
@@ -54,7 +53,6 @@ def test_http_client_executor_delegates_to_make_request(monkeypatch: pytest.Monk
     assert captured["verify_ssl"] is False
     assert captured["ca_bundle_path"] == "/dev/null"
     assert captured["proxy"] == "http://proxy"
-    assert captured["force_new_connection"] is False
     assert captured["headers"] == {"X-Test": "1"}
 
 

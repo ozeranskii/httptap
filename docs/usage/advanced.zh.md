@@ -234,7 +234,7 @@ analyzer.analyze_url("https://httpbin.io/get", headers={"X-Debug": "1"})
 print(executor.last_options.headers)  # {'X-Debug': '1'}
 ```
 
-`force_new_connection` 已弃用并会被忽略，因此不会转发它。若想包装默认行为而非重新实现，请委托给`HTTPClientRequestExecutor().execute(options)`。传输失败时请抛出`httptap.http_client.HTTPClientError`，这样分析器会将其记录为网络错误（退出码 `75`）并保留部分数据；任何其他异常都会被报告为内部错误（退出码 `70`）。
+若想包装默认行为而非重新实现，请委托给`HTTPClientRequestExecutor().execute(options)`。传输失败时请抛出`httptap.http_client.HTTPClientError`，这样分析器会将其记录为网络错误（退出码 `75`）并保留部分数据；任何其他异常都会被报告为内部错误（退出码 `70`）。
 
 ## 自定义可视化
 

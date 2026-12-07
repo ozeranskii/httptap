@@ -54,7 +54,6 @@ import ssl
 import sys
 import threading
 import time
-import warnings
 from base64 import b64encode
 from contextlib import closing, suppress
 from typing import TYPE_CHECKING, Self
@@ -747,7 +746,6 @@ def make_request(  # noqa: C901, PLR0912, PLR0915, PLR0913
     dns_resolver: DNSResolver | None = None,
     tls_inspector: TLSInspector | None = None,
     timing_collector: TimingCollector | None = None,
-    force_new_connection: bool | None = None,
     headers: Mapping[str, str] | None = None,
 ) -> tuple[TimingMetrics, NetworkInfo, ResponseInfo]:
     """Make HTTP request and collect comprehensive metrics.
@@ -794,10 +792,6 @@ def make_request(  # noqa: C901, PLR0912, PLR0915, PLR0913
             fallback probe (see Notes). Defaults to SocketTLSInspector.
         timing_collector: Custom timing collector implementation.
             Defaults to PerfCounterTimingCollector.
-        force_new_connection: Deprecated and ignored. A fresh transport (and
-            therefore a fresh connection) is created for every request, so
-            connection pooling is never used. Accepted only for backward
-            compatibility; passing a value emits a ``DeprecationWarning``.
         headers: Optional HTTP headers applied to the request. User-supplied
             values override the defaults.
 
@@ -869,15 +863,6 @@ def make_request(  # noqa: C901, PLR0912, PLR0915, PLR0913
         never applies and connect/TLS timing is always fresh.
 
     """
-    if force_new_connection is not None:
-        warnings.warn(
-            "force_new_connection is deprecated and has no effect; a new "
-            "httpx.Client is created for every request. It will be removed in "
-            "a future release.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
-
     # Use default implementations if not provided
     if dns_resolver is None:
         dns_resolver = SystemDNSResolver()
