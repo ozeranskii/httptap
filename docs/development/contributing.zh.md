@@ -313,6 +313,14 @@ uv run mkdocs serve
 
 访问：http://127.0.0.1:8000
 
+CI 使用 `uv run mkdocs build --strict` 构建站点。社交卡片需要 Cairo 库。在 Apple Silicon Mac 上，Homebrew 将其安装到
+`/opt/homebrew/lib`，该目录不在动态加载器的默认搜索路径中，而 `uv run` 会丢弃 `DYLD_*` 变量，因此请直接运行虚拟环境中的 MkDocs：
+
+```bash
+brew install cairo
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib .venv/bin/mkdocs build --strict
+```
+
 ### 文档规范
 
 - 使用清晰、简洁的语言

@@ -315,6 +315,15 @@ uv run mkdocs serve
 
 View at: http://127.0.0.1:8000
 
+CI builds the site with `uv run mkdocs build --strict`. The social cards need the Cairo library. On Apple Silicon
+Macs, Homebrew installs it to `/opt/homebrew/lib`, which is not on the dynamic loader's default search path, and
+`uv run` drops `DYLD_*` variables, so run MkDocs from the virtual environment directly:
+
+```bash
+brew install cairo
+DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib .venv/bin/mkdocs build --strict
+```
+
 ### Documentation Standards
 
 - Use clear, concise language
