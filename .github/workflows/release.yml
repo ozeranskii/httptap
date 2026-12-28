@@ -55,7 +55,7 @@ jobs:
           persist-credentials: false
 
       - name: Install gitsign (Sigstore keyless git signing)
-        uses: chainguard-dev/actions/setup-gitsign@66cc166db82dbe7322a81f751e1208ec9ce7d96b # v1.8.5
+        uses: chainguard-dev/actions/setup-gitsign@eb10cf748eddaeeef43f501a721d60a34ab90e1a # v1.8.7
 
       - name: Configure git
         run: |
